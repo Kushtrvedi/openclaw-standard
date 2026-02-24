@@ -1,0 +1,12 @@
+﻿agents/
+cron/
+delivery-queue/
+devices/
+identity/
+memory/
+logs/
+*.log
+*.bak
+*.tmp
+update-check.json
+gateway.cmd
