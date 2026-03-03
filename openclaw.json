@@ -1,48 +1,30 @@
 {
   "meta": {
-    "lastTouchedVersion": "2026.2.23",
-    "lastTouchedAt": "2026-02-24T16:49:20.165Z"
+    "lastTouchedVersion": "2026.2.26",
+    "lastTouchedAt": "2026-03-02T18:22:36.154Z"
   },
-  "models": {
-    "mode": "replace",
-    "providers": {
-      "ollama": {
-        "baseUrl": "http://127.0.0.1:11434",
-        "api": "ollama",
-        "models": [
-          {
-            "id": "gpt-oss:120b-cloud",
-            "name": "GPT-OSS 120B Cloud",
-            "contextWindow": 131072
-          }
-        ]
-      }
-    }
+  "auth": {
+    "profiles": {}
   },
   "agents": {
     "defaults": {
       "model": {
-        "primary": "ollama/gpt-oss:120b-cloud"
+        "primary": "google-gemini-cli/gemini-2.5-pro"
       },
-      "workspace": "C:\\Users\\kush_\\.openclaw\\workspace",
-      "contextTokens": 60000,
+      "models": {},
+      "memorySearch": {
+        "enabled": false
+      },
       "contextPruning": {
         "mode": "cache-ttl",
-        "ttl": "5m",
-        "keepLastAssistants": 1
+        "ttl": "1h"
       },
       "compaction": {
-        "mode": "safeguard",
-        "maxHistoryShare": 0.5
+        "mode": "safeguard"
+      },
+      "heartbeat": {
+        "every": "30m"
       }
-    }
-  },
-  "tools": {
-    "allow": [
-      ""
-    ],
-    "agentToAgent": {
-      "enabled": true
     }
   },
   "commands": {
@@ -52,48 +34,43 @@
     "ownerDisplay": "raw"
   },
   "channels": {
-    "whatsapp": {
-      "enabled": true,
-      "dmPolicy": "pairing",
-      "groupPolicy": "allowlist",
-      "debounceMs": 0,
-      "mediaMaxMb": 50
-    },
     "telegram": {
       "enabled": true,
-      "configWrites": true,
-      "dmPolicy": "open",
       "botToken": "8513244094:AAEm8IWyC6ZSF2yRx9yRDGteCb9ZqEa4APw",
-      "allowFrom": [
-        "*"
-      ],
+      "dmPolicy": "pairing",
       "groupPolicy": "allowlist",
-      "streaming": "off",
-      "heartbeat": {
-        "showOk": true,
-        "showAlerts": true,
-        "useIndicator": true
-      }
+      "streaming": "off"
     }
   },
   "gateway": {
-    "port": 18790,
+    "port": 18789,
     "mode": "local",
-    "bind": "loopback",
-    "controlUi": {
-      "enabled": true,
-      "allowInsecureAuth": true
-    },
     "auth": {
-      "mode": "none"
+      "token": "reyou-gateway-2026",
+      "rateLimit": {
+        "maxAttempts": 100,
+        "windowMs": 60000,
+        "lockoutMs": 1000
+      }
+    },
+    "remote": {
+      "url": "ws://127.0.0.1:18789",
+      "token": "reyou-gateway-2026"
+    }
+  },
+  "skills": {
+    "entries": {
+      "agent-browser": {
+        "enabled": true
+      },
+      "api-gateway": {
+        "enabled": true
+      }
     }
   },
   "plugins": {
     "entries": {
-      "telegram": {
-        "enabled": true
-      },
-      "whatsapp": {
+      "google-gemini-cli-auth": {
         "enabled": true
       }
     }

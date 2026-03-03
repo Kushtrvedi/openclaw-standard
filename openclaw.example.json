@@ -1,0 +1,39 @@
+{
+    "meta": {
+        "lastTouchedVersion": "2026.3.2"
+    },
+    "auth": {
+        "profiles": {}
+    },
+    "agents": {
+        "defaults": {
+            "model": {
+                "primary": "google-gemini-cli/gemini-2.5-pro"
+            }
+        }
+    },
+    "channels": {
+        "telegram": {
+            "enabled": true,
+            "botToken": "YOUR_BOT_TOKEN_HERE",
+            "dmPolicy": "pairing",
+            "groupPolicy": "allowlist"
+        }
+    },
+    "gateway": {
+        "port": 18789,
+        "mode": "local",
+        "auth": {
+            "token": "YOUR_GATEWAY_TOKEN_HERE",
+            "rateLimit": {
+                "maxAttempts": 100,
+                "windowMs": 60000,
+                "lockoutMs": 1000
+            }
+        },
+        "remote": {
+            "url": "ws://127.0.0.1:18789",
+            "token": "YOUR_GATEWAY_TOKEN_HERE"
+        }
+    }
+}

@@ -1,12 +1,45 @@
-﻿agents/
-cron/
-delivery-queue/
-devices/
+﻿# OpenClaw Git Ignore
+# Protects sensitive data and heavy binaries
+
+# Credentials and Keys
+credentials/
 identity/
+*.key
+*.pem
+openclaw.json
+config.json
+node.json
+openclaw.json.bak*
+openclaw.json.backup*
+openclaw_backup_cloud.json
+
+# Heavy Binaries & Artifacts
+ffmpeg/
+ffmpeg.zip
+node_modules/
+*.exe
+*.vbs
+*.bat
+!launch_safe.bat # We want to keep the safe launch script
+
+# User Data & Ephemeral State
+agents/
 memory/
+workspace/
+workspace-dev/
 logs/
-*.log
-*.bak
-*.tmp
+delivery-queue/
+media/
+cron/
+completions/
 update-check.json
-gateway.cmd
+relay_status.json
+exec-approvals.json
+devices/
+
+# Temp Files
+/tmp/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

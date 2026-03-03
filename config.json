@@ -1,0 +1,15 @@
+{
+  "agents": {
+    "defaults": {
+      "sandbox": {
+        "mode": "none"
+      }
+    }
+  },
+  "tools": {
+    "exec": {
+      "host": "gateway"
+    },
+    "allow": ["web_search", "web_fetch", "browser"]
+  }
+}
